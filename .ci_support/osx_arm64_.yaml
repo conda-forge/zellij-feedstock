@@ -24,3 +24,5 @@ rust_compiler:
 - rust
 target_platform:
 - osx-arm64
+zlib:
+- '1'
