@@ -10,7 +10,7 @@ source:
   sha256: f512621f3f54970ba46fc736e0f6581a438db9da1e5c3a8b69b314296f938a80
 
 build:
-  number: 0
+  number: 1
   skip: win
   prefix_detection:
     ignore_binary_files: true
@@ -23,10 +23,15 @@ requirements:
     - cargo-bundle-licenses
     - make
     - libprotobuf
-    - pkg-config
+    - pkgconf
   host:
     - curl
     - libcurl
+    # only so pkg-config can resolve libcurl.pc's Requires.private
+    - zlib
+  ignore_run_exports:
+    from_package:
+      - zlib
 
 tests:
   - script:

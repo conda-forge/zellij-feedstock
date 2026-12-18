@@ -12,7 +12,11 @@ cargo-bundle-licenses \
     --output THIRDPARTY.yml
 
 # build statically linked binary with Rust
-cargo install --bins --no-track --locked --root ${PREFIX} --path .
+# Default features minus `vendored_curl`: link conda-forge's libcurl instead of
+# building curl-sys' bundled curl 8.4.0, which does not compile against OpenSSL 4.
+cargo install --bins --no-track --locked --root ${PREFIX} --path . \
+    --no-default-features \
+    --features plugins_from_target,web_server_capability,terminal
 
 if [[ ${build_platform} == ${target_platform} ]]; then
     mkdir -p ${PREFIX}/etc/bash_completion.d
