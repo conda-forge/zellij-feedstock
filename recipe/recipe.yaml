@@ -36,6 +36,13 @@ requirements:
 tests:
   - script:
       - zellij --help
+      # Guard against empty/missing compile-time assets (see #4): the default
+      # config, layouts and builtin plugins must be embedded in the binary.
+      - zellij setup --check
+      - zellij setup --dump-config | grep -q "keybinds"
+      - zellij setup --dump-layout default | grep -q 'location="tab-bar"'
+      - zellij setup --dump-plugins "${PWD}/dump"
+      - for p in bars strider session-manager configuration; do test -s "dump/plugins/${p}.wasm"; done
 
 about:
   license: MIT
